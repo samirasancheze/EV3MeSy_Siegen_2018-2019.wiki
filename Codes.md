@@ -6,7 +6,7 @@ While you are measuring the values of illuminace place the robot in white, in bl
 
 As you can see in different positions black, white, and 50/50 gives different values, we take the average.
 
-There are three differents ways to solve the problem:
+We show three different ways to solve the problem:
 
  ***1. Abrupt adjustment***
 
