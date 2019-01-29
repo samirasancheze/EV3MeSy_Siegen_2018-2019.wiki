@@ -1,12 +1,12 @@
-While you are measuring the values of illuminace place the robot in white, in black and where you have 50% black and 50% white under the sensor,  and white down those measurements.
+While you are measuring the values of illuminace place the robot in white, in black and where you have 50% black and 50% white under the sensor, and write down these measurements. In the following example, we show some values obtained during the calibration:
+
+ - **Black** 5-11
+ - **White** 38-42
+ - **50/50 Black-White** 25-29
+
+As you can see in different positions black, white, and 50/50 gives different values, we take the average.
 
 There are three differents ways to solve the problem:
-
-by the moment we write this code 
-
-Black 5-11
-White 38-42
-50/50 Black-White 25-29
 
  ***1. Abrupt adjustment***
 
