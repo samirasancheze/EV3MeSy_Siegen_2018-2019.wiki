@@ -10,13 +10,15 @@ We show three different ways to solve the problem:
 
  ***1. Abrupt adjustment***
 
-While the robot is near the border line `il < 37 and il > 15` the robot drives forward, if it turns right  `il >= 38` it have to come back and turns left but 
-if it turns left (else statement) it have to come back and turns right. If the sensor is looking at the infinity (e. from table to floor) it register `il<3` and the motors stop.
+- While the robot is near the border line `15 < il < 37` the robot drives forward, since it do not require anz adjustment in its trajectory.
+- If the robot is deviated toward the white area, then the sensor will be completely over this white area, in that condition `il >= 38`, so it has to come back and turns left. 
+- If the robot is deviated toward the black line, then the sensor will be completely over the black line, in that condition `il <= 15`, so it has to come back and turns right.
+- If the sensor is looking at the infinity (e. from table to floor) it register `il<3` and the motors stop.
 
 ```c
  def motors_velocity(il,dist):
 	motor_base=1.3
-	if il < 37 and il > 15 :	# robot sigue derecho
+	if 15 < il < 37 :	# robot sigue derecho
 		motor_v_L=motor_base
 		motor_v_R=motor_base
 	elif il >= 38:	# robot desvia a derecha
@@ -25,8 +27,8 @@ if it turns left (else statement) it have to come back and turns right. If the s
 		motor_v_R= 0.8		
 	else:		#robot desvia a izquierda
 		print('negro')
-		motor_v_L=0.8#motor_base+(correccion)
-		motor_v_R=-0.8#-motor_base+(correccion)
+		motor_v_L=0.8
+		motor_v_R=-0.8
 	if il<3:
 		motor_v_L=0
 		motor_v_R=0		
