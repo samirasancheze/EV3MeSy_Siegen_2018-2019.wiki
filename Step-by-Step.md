@@ -95,3 +95,12 @@ You are going to see /color, /ultrasonic, /gyro, /ev3dev/OutPortA/command, /ev3d
 `$ rostopic pub /ev3dev/OutPortA/command std_msgs/Float64 "data: 1.0"`
 
 `$ rostopic pub /ev3dev/OutPortB/command std_msgs/Float64 "data: 1.0"` 
+
+Stop them sending 0.0 instead of 1.0
+
+7. See what the color sensor is sending 
+
+`rostopic echo /color`
+
+Do the same for the /ultrasonic and /gyro sensors.
+
