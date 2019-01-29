@@ -10,7 +10,7 @@ White 38-42
 
  ***1. Abrupt adjustment***
 
-While the robot is near the border line `il < 37 and il > 15` the robot is going to drive forward, if it turns right  `il >= 38` it have to come back and turns left but 
+While the robot is near the border line `il < 37 and il > 15` the robot drives forward, if it turns right  `il >= 38` it have to come back and turns left but 
 if it turns left (else statement) it have to come back and turns right. If it recieves completely black (il<3) it stops
 ```c
  def motors_velocity(il,dist):
@@ -32,11 +32,12 @@ if it turns left (else statement) it have to come back and turns right. If it re
 	return motor_v_L, motor_v_R
 ``` 
  ***2. Proportional 1***
-- If it recieves completely black (il<3) it stops.
-- If the sensor is completely over a black line (3 < il<=17), turn abruptly to right
-- If the sensor is more in black than in white (17 < il <= midpos-d_negro), turn gradualy to right with a linear corection (correccion=(midpos-il)/midpos).
-- If the sensor is more in white than in black (38 > il >= midpos+d_blanco), turn gradualy to left with a linear corection (correccion=(midpos-il)/midpos).
-- If the sensor is completely over a white line (il >= 38), turn abruptly to left
+- If it recieves completely black `il<3` it stops.
+- If the sensor is completely over a black line `3 < il<=17`, the robot turns abruptly to right
+- If the sensor is more in black than in white `17 < il <= midpos-d_negro`, turn gradualy to right with a linear corection `correccion=(midpos-il)/midpos`.
+- If the sensor is close to midpos `midpos-d_negro < il < midpos+d_blanco` the robot drives forward 
+- If the sensor is more in white than in black `38 > il >= midpos+d_blanco`, turn gradualy to left with a linear corection `correccion=(midpos-il)/midpos`.
+- If the sensor is completely over a white line `il >= 38`, turn abruptly to left
 
 ```c
 def motors_velocity(il,dist):
@@ -79,4 +80,47 @@ def motors_velocity(il,dist):
 	
 	return motor_v_L, motor_v_R
 ``` 
- ***3.Proportional 2***
+ ***3. Proportional 2***
+- If the sensor is looking to the infinity (e. table to floor) it register il<3 and the motors stop.
+- If the sensor is completely over a black line (3 < il<=17), turn abruptly to right
+- If the sensor is more in black than in white (17 < il <= midpos), turn gradualy to right with a linear corection (correccion=(midpos-il)/midpos).
+- If the sensor is more in white than in black (38 > il >= midpos+d_blanco), turn gradualy to left with a linear corection (correccion=(midpos-il)/midpos).
+- If the sensor is completely over a white line (il >= 38), turn abruptly to left
+
+```c
+def motors_velocity(il,dist):
+	motor_v_L=0	# velocidad de motor
+	motor_v_R=0	# velocidad de motor
+	midpos=29  # (white-black)/2
+	d_blanco=5
+	d_negro=10
+	motor_base=1.3
+	motor_curva=0.8
+	
+	if il<=3:	# tortugueo (apaga los motores)
+		motor_v_L= 0
+		motor_v_R=0
+
+	if 3 < il<=17:	# completamente sobre linea negra
+		motor_v_L=  motor_curva 
+		motor_v_R= -motor_curva
+
+	if 17 < il <= midpos:		# robot desvia un poco a izquierda, a partir de la mitad
+		print('black')
+		correccion=(midpos-il)/midpos
+		motor_v_L = motor_base
+		motor_v_R= motor_base*(1-2*abs(correccion))	
+
+	if midpos < il < 38:	# robot desvia a derecha, a partir de la mitad
+		print('white')
+		correccion = (midpos-il)/midpos
+		#if abs(correccion)>1:	# robot completamente en blanco
+		#	correccion=1
+		motor_v_L = motor_base*(1-2*abs(correccion))
+		motor_v_R = motor_base	
+	if il>=38:
+		motor_v_L= -motor_curva
+		motor_v_R=  motor_curva	
+
+	return motor_v_L, motor_v_R
+``` 
