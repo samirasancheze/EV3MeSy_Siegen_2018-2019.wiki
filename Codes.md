@@ -8,7 +8,8 @@ Black 5-11
 White 38-42
 50/50 Black-White 25-29
 
-1. Abrupt ajudgements
+1. ***Abrupt ajudgements***
+
 While the robot is near the border line `il < 37 and il > 15` the robot is going to drive forward, if it turns right  `il >= 38` it have to come back and turns left but 
 if it turns left (else statement) it have to come back and turns right. If it recieves completely black (il<3) it stops
 ```c
