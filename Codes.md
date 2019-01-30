@@ -130,6 +130,14 @@ def motors_velocity(il,dist):
 	return motor_v_L, motor_v_R
 ``` 
 
+
+***
+It is important to mention that the path line had some imperfections that made the robot to read wrong information about the path and to deviate a little bit, sometimes the robot was exactly on the edge and the sensor registered values as if  the robot was completely on a black zone.
+
+The black zone have to be more opaque, not that bright.
+
+*** 
+
 ### Picking up and leaving the box
 
 The algorithm is really simple:
