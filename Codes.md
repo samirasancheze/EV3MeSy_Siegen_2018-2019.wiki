@@ -10,7 +10,7 @@ As you can see in different positions black, white, and 50/50 gives different va
 
 We show three different ways to solve the problem, in this section we are going to refer only to the color sensor:
 
- ***1. Abrupt adjustment***
+ ***1.[Abrupt adjustment](https://github.com/samirasancheze/EV3MeSy_Siegen_2018-2019/blob/master/Abrupt_adjustment.py)***
 
 - While the robot is near the border line `15 < il < 37` the robot drives forward, since it do not require any adjustment in its trajectory.
 - If the robot is deviated toward the white area, then the sensor will be completely over this white area, in that condition `il >= 38`, so it has to come back and turns left. 
@@ -36,7 +36,7 @@ We show three different ways to solve the problem, in this section we are going 
 		motor_v_R=0		
 	return motor_v_L, motor_v_R
 ``` 
- ***2. Proportional 1***
+ ***2. [Proportional 1](https://github.com/samirasancheze/EV3MeSy_Siegen_2018-2019/blob/master/Proportional_1.py)***
 - If the sensor is looking to the infinity (e. from table to floor) it register `il<3` and the motors stop.
 - If the sensor is completely over a black area `3 < il<=17`, the robot turns abruptly to right.
 - If the sensor is more in black than in white area `17 < il <= midpos-d_negro`, the robot turns gradually to right with a linear correction `correccion=(midpos-il)/midpos`.
@@ -85,7 +85,7 @@ def motors_velocity(il,dist):
 	
 	return motor_v_L, motor_v_R
 ``` 
- ***3. Proportional 2***
+ ***3. [Proportional 2](https://github.com/samirasancheze/EV3MeSy_Siegen_2018-2019/blob/master/Proportional_2.py)***
 - If the sensor is looking to the infinity (e. table to floor) it register `il<3` and the motors stop.
 - If the sensor is completely over the black area `3 < il<=17`, the robot turns abruptly to right.
 - If the sensor is more in black than in white area `17 < il <= midpos`, the robot turns gradually to right with a linear correction `correccion=(midpos-il)/midpos`.
