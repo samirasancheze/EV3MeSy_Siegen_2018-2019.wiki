@@ -1,3 +1,5 @@
+### Following the trajectory
+
 While you are measuring the values of illuminace place the robot in white, in black and where you have 50% black and 50% white under the sensor, and write down these measurements. In the following example, we show some values obtained during the calibration:
 
  - **Black** 5-11
@@ -6,7 +8,7 @@ While you are measuring the values of illuminace place the robot in white, in bl
 
 As you can see in different positions black, white, and 50/50 gives different values, we take the average.
 
-We show three different ways to solve the problem:
+We show three different ways to solve the problem, in this section we are going to refer only to the color sensor:
 
  ***1. Abrupt adjustment***
 
@@ -127,3 +129,12 @@ def motors_velocity(il,dist):
 
 	return motor_v_L, motor_v_R
 ``` 
+
+### Picking up and leaving the box
+
+The algorithm is really simple:
+
+- If the ultrasonic sensor register an obstacle closer than 11cm the robot stops
+- If the robot doesn`t have a box
+  Move down the arm
+  
