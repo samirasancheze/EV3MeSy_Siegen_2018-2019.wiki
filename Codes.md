@@ -17,7 +17,7 @@ We show three different ways to solve the problem, in this section we are going 
 - If the robot is deviated toward the black line, then the sensor will be completely over the black line, in that condition `il <= 15`, so it has to come back and turns right.
 - If the sensor is looking at the infinity (e. from table to floor) it register `il<3` and the motors stop.
 
-```c
+```py
  def motors_velocity(il,dist):
 	motor_base=1.3
 	if 15 < il < 37 :	# robot sigue derecho
