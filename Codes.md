@@ -44,7 +44,7 @@ We show three different ways to solve the problem, in this section we are going 
 - If the sensor is more in white than in black area `38 > il >= midpos+d_blanco`, the robot turns gradually to left with a linear correction `correccion=(midpos-il)/midpos`.
 - If the sensor is completely over the white area `il >= 38`, turn abruptly to left.
 
-```c
+```py
 def motors_velocity(il,dist):
 	motor_v_L=0	# velocidad de motor
 	motor_v_R=0	# velocidad de motor
@@ -92,7 +92,7 @@ def motors_velocity(il,dist):
 - If the sensor is more in white than in black area `38 > il >= midpos+d_blanco`, the robot turns gradually to left with a linear correction `correccion=(midpos-il)/midpos`.
 - If the sensor is completely over the white area `il >= 38`, the robot turns abruptly to left.
 
-```c
+```py
 def motors_velocity(il,dist):
 	motor_v_L=0	# velocidad de motor
 	motor_v_R=0	# velocidad de motor
@@ -149,7 +149,7 @@ The algorithm is really simple:
   * The robot turns left
   * Continue following the light
   
-```c
+```py
 if distancia_m <= 0.11:# and distancia_m <= 0.125:	#the robot detect a box
 if SensorData.caja==0:
 	pub_motor_L.publish(Float64(0))		# The velocity of motor A
