@@ -106,4 +106,5 @@ Do the same for the /ultrasonic and /gyro sensors.
 
 8. To run your own code, save it in ~/catkin_ws/src/h4r_ev3_ctrl/h4r_ev3_control/src/h4r_ev3_control
 
-  * open a new terminal and go to the folder where your code is ( ~/catkin_ws/src/h4r_ev3_ctrl/h4r_ev3_control/src/h4r_ev3_control) and then type `$ chmod +x YOUR FILE.py` (if you are working on c++ change .py into .cpp)
+  * open a new terminal and go to the folder where your code is ( ~/catkin_ws/src/h4r_ev3_ctrl/h4r_ev3_control/src/h4r_ev3_control) and then type `$ chmod +x YOUR FILE.py` (if you are working on c++ change .py into .cpp) 
+  * Then type `$ rosrun h4r_ev3_ctrl YOUR FILE.py`
