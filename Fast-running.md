@@ -5,4 +5,4 @@
 5. In two different terminals launch the motors.launch and sensors.launch files
 6. In a new terminal type `$ rosrun h4r_ev3_ctrl YOUR CODE.py`
 
-In case any dout see [Step by Step](https://github.com/samirasancheze/EV3MeSy_Siegen_2018-2019/wiki/Step-by-Step) page
+In case any doubt see [Step by Step](https://github.com/samirasancheze/EV3MeSy_Siegen_2018-2019/wiki/Step-by-Step) page
