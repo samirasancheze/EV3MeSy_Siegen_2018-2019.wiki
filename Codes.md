@@ -136,5 +136,71 @@ The algorithm is really simple:
 
 - If the ultrasonic sensor register an obstacle closer than 11cm the robot stops
 - If the robot doesn`t have a box
-  Move down the arm
+  * The robot moves down the arm
+  * The robot drives forward
+  * The robot moves up the arm
+  * The robot turns left
+  * Continue following the light
+
+- If the robot already has a box
+  * The robot moves down the arm
+  * The robot drives backward
+  * The robot moves up the arm
+  * The robot turns left
+  * Continue following the light
   
+```c
+if distancia_m <= 0.11:# and distancia_m <= 0.125:	#the robot detect a box
+if SensorData.caja==0:
+	pub_motor_L.publish(Float64(0))		# The velocity of motor A
+ 	pub_motor_R.publish(Float64(0))	# The velocity of motor B
+	rospy.sleep(.5)
+	# move down the arm
+	pub_motor_C.publish(Float64(-1))	# The velocity of motor B
+	rospy.sleep(delay_palanca)
+	pub_motor_C.publish(Float64(0))	# The velocity of motor B
+	rospy.sleep(1)
+	# Forward
+	pub_motor_R.publish(Float64(1))	# The velocity of motor B
+	pub_motor_L.publish(Float64(1))		# The velocity of motor A
+	rospy.sleep(2)
+	pub_motor_L.publish(Float64(0))		# The velocity of motor A
+ 	pub_motor_R.publish(Float64(0))	# The velocity of motor B
+	rospy.sleep(1)
+	# move up the arm
+	pub_motor_C.publish(Float64(1))	# The velocity of motor C
+	rospy.sleep(3.2)
+	pub_motor_C.publish(Float64(0))	# The velocity of motor C
+	rospy.sleep(1)
+	# turn left
+	pub_motor_L.publish(Float64(-1.4))	# The velocity of motor A
+ 	pub_motor_R.publish(Float64( 1.4))	# The velocity of motor B
+	rospy.sleep(2)
+	SensorData.caja=1
+else:
+	pub_motor_L.publish(Float64(0))		# The velocity of motor A
+ 	pub_motor_R.publish(Float64(0))		# The velocity of motor B
+	rospy.sleep(.5)
+	# move down the arm
+	pub_motor_C.publish(Float64(-1))	# The velocity of motor B
+	rospy.sleep(delay_palanca)
+	pub_motor_C.publish(Float64(0))	# The velocity of motor B
+	rospy.sleep(1)
+	# Backward
+	pub_motor_L.publish(Float64(-1))	# The velocity of motor A
+ 	pub_motor_R.publish(Float64(-1))	# The velocity of motor B
+	rospy.sleep(1.7)
+	pub_motor_L.publish(Float64(0))	# The velocity of motor A
+ 	pub_motor_R.publish(Float64(0))	# The velocity of motor B
+	rospy.sleep(0.5)
+	# move up the arm
+	pub_motor_C.publish(Float64(1))	# The velocity of motor C
+	rospy.sleep(3.2)
+	pub_motor_C.publish(Float64(0))	# The velocity of motor C
+	rospy.sleep(1)
+	# turn left
+	pub_motor_L.publish(Float64(-1.4))	# The velocity of motor A
+ 	pub_motor_R.publish(Float64( 1.4))	# The velocity of motor B
+	rospy.sleep(2)
+	SensorData.caja=0
+```
