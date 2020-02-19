@@ -1,1 +1,3 @@
-Welcome to the EV3MeSy_Siegen_2018-2019 wiki!
+Developed in Jan 2019 by
+
+Samira Sánchez, Reynaldo Gutierrez, Sonabayim and Noe.
